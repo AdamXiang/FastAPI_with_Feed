@@ -1,6 +1,6 @@
 from collections.abc import AsyncGenerator
 import uuid
-
+from sqlalchemy.sql import func
 from sqlalchemy import Column, String, Text, DateTime, ForeignKey
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine, async_sessionmaker
@@ -23,7 +23,7 @@ class Post(Base):
   url = Column(String, nullable=False)
   file_type = Column(String, nullable=False)
   file_name = Column(String, nullable=False)
-  created_at = Column(DateTime, default=datetime.now(timezone.utc))
+  created_at = Column(DateTime, server_default=func.now())
 
 
 engine = create_async_engine(DATABASE_URL)
